@@ -1,4 +1,4 @@
-# NutriRescue Local High-Performance HTTP Server
+﻿# NutriRescue Local High-Performance HTTP Server
 # Runs using native Windows PowerShell .NET HttpListener (zero external runtime required)
 
 $port = 8002
@@ -25,7 +25,7 @@ Write-Host "   Press Ctrl+C to stop the server." -ForegroundColor Yellow
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 # Open default browser
-Start-Process $prefix
+try { Start-Process $prefix } catch {}
 
 $mimeTypes = @{
     ".html" = "text/html; charset=utf-8"
