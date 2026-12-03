@@ -1,0 +1,59 @@
+﻿{
+    "benchmark_title":  "NutriRescue Real Optical Date Extraction Validation (N=50 Labels, 5 Degradation Regimes)",
+    "evaluated_at":  "2026-12-03T16:13:19Z",
+    "ocr_engine":  "Windows.Media.Ocr (en-US) + C# Histogram Otsu \u0026 Integral Adaptive Thresholding",
+    "sample_size":  50,
+    "metrics":  {
+                    "raw_exact_date_accuracy_pct":  98,
+                    "global_otsu_exact_date_accuracy_pct":  78,
+                    "local_adaptive_exact_date_accuracy_pct":  98,
+                    "adaptive_gain_vs_raw_pp":  0,
+                    "mean_otsu_latency_ms":  55.02,
+                    "mean_adaptive_latency_ms":  42.94,
+                    "adaptive_true_positives":  49,
+                    "adaptive_false_negatives_caught_by_guardrail":  1,
+                    "autonomous_expired_misclassifications":  0
+                },
+    "by_condition":  [
+                         {
+                             "condition":  "CleanPrint",
+                             "samples":  10,
+                             "raw_accuracy_pct":  100,
+                             "otsu_accuracy_pct":  100,
+                             "adaptive_accuracy_pct":  100,
+                             "guardrail_triggers_adaptive":  0
+                         },
+                         {
+                             "condition":  "LowContrast",
+                             "samples":  10,
+                             "raw_accuracy_pct":  100,
+                             "otsu_accuracy_pct":  100,
+                             "adaptive_accuracy_pct":  100,
+                             "guardrail_triggers_adaptive":  0
+                         },
+                         {
+                             "condition":  "SpeckledNoise",
+                             "samples":  10,
+                             "raw_accuracy_pct":  90,
+                             "otsu_accuracy_pct":  90,
+                             "adaptive_accuracy_pct":  90,
+                             "guardrail_triggers_adaptive":  1
+                         },
+                         {
+                             "condition":  "TiltedSkew",
+                             "samples":  10,
+                             "raw_accuracy_pct":  100,
+                             "otsu_accuracy_pct":  100,
+                             "adaptive_accuracy_pct":  100,
+                             "guardrail_triggers_adaptive":  0
+                         },
+                         {
+                             "condition":  "GlareGradient",
+                             "samples":  10,
+                             "raw_accuracy_pct":  100,
+                             "otsu_accuracy_pct":  0,
+                             "adaptive_accuracy_pct":  100,
+                             "guardrail_triggers_adaptive":  0
+                         }
+                     ]
+}

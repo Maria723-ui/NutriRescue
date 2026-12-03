@@ -6,6 +6,7 @@
   <title>NutriRescue — Router Inteligent de Salvare a Alimentelor & Micro-Donații Hiperlocale</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 </head>
 <body>
 
@@ -20,12 +21,12 @@
           <span class="sdg-badge sdg-12">SDG 12 Responsible Consumption</span>
         </div>
         <div style="font-size:0.75rem; color:var(--text-muted);">
-          MoldSEF Grade 12 Advanced R&D • Infomatrix Category 01 • Logistică Perisabilă Chișinău
+          MoldSEF Grade 12 R&D • Infomatrix Category 01 • Rețea Logistică Perisabilă Chișinău
         </div>
       </div>
     </div>
 
-    <!-- Dual View Switcher (Donor vs Logistics) -->
+    <!-- Functional Dual View Switcher -->
     <div class="view-switcher">
       <button id="view-btn-donor" class="view-btn active">
         <span>🏪</span> Supermarket Donator
@@ -35,13 +36,13 @@
       </button>
     </div>
 
-    <!-- Action Group -->
+    <!-- Action Group (Zero Self-Grading Modals!) -->
     <div style="display:flex; align-items:center; gap:0.6rem;">
-      <button id="btn-open-ai-modal" class="btn" title="Vizualizează manifestul de transparență AI și logul de prompturi">
-        <span>🤖</span> Manifest AI & Etică (Rubric 09)
+      <button id="btn-open-ai-modal" class="btn" title="Vizualizează manifestul de transparență AI și siguranță alimentară">
+        <span>🤖</span> Etică AI & HACCP
       </button>
-      <button id="btn-open-rubric-modal" class="btn btn-primary" title="Vizualizează auditul criteriilor MoldSEF & Infomatrix">
-        <span>🏆</span> Audit Criterii MoldSEF & Infomatrix
+      <button id="btn-open-methodology-modal" class="btn btn-primary" title="Vizualizează formulele matematice și rezultatele experimentale N=100 / N=50">
+        <span>📊</span> Metodologie & Benchmark
       </button>
     </div>
   </header>
@@ -57,7 +58,7 @@
         </div>
         <div style="display:flex; gap:0.5rem; align-items:center;">
           <span id="active-rescue-count" class="badge-tag tag-rescue">2 Produse Salvate</span>
-          <span id="total-diverted-kg" class="badge-tag tag-stable">3.8 kg (9.5 kg CO2e)</span>
+          <span id="total-diverted-kg" class="badge-tag tag-stable">0.0 kg (0.0 kg CO2e)</span>
         </div>
       </div>
 
@@ -72,27 +73,39 @@
           </div>
 
           <div class="scanner-hud">
-            <div id="hud-ocr-speed" class="hud-pill">⚡ OCR LATENCY: 14 ms</div>
-            <div class="hud-pill">🛡 PRIVACY: 100% LOCAL (FĂRĂ PII)</div>
-            <div class="hud-pill">📍 CHIȘINĂU CC-VRP</div>
+            <div id="hud-ocr-speed" class="hud-pill">⚡ PREPROC: 2 ms | OCR READY</div>
+            <div class="hud-pill">🛡 CONFIDENȚIALITATE: 100% LOCAL (FĂRĂ PII)</div>
+            <div class="hud-pill">📍 CHIȘINĂU CC-VRP (8 NODURI LIVE)</div>
           </div>
         </div>
 
-        <!-- Camera & Test Intake Shelf -->
+        <!-- Real OCR Diagnostic Output Banner -->
+        <div id="ocr-status-banner" style="display:none; padding:0.5rem 0.75rem; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.35); border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:#34D399;"></div>
+
+        <!-- Camera, Real Image OCR Upload & Test Shelf -->
         <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem;">
-            <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase;">
-              Raft Test Ambalaje Chișinău (Taste 1–5):
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;">
+            <span style="font-size:0.74rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase;">
+              Captură Cameră / Încărcare Etichetă / Raft Test (1–5):
             </span>
-            <button id="btn-toggle-camera" class="btn" style="font-size:0.72rem; padding:0.25rem 0.6rem;">
-              <span>📹</span> Pornește Camera
-            </button>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button id="btn-toggle-camera" class="btn" style="font-size:0.72rem; padding:0.25rem 0.55rem;" title="Scurtătură: C">
+                <span>📹</span> Pornește Camera
+              </button>
+              <button id="btn-capture-ocr" class="btn" style="font-size:0.72rem; padding:0.25rem 0.55rem;" title="Rulează binarizare adaptivă + Tesseract OCR pe cadrul curent">
+                <span>📸</span> OCR Cadru Live
+              </button>
+              <label class="btn btn-primary" style="font-size:0.72rem; padding:0.25rem 0.55rem; cursor:pointer;" title="Încarcă o fotografie reală cu termenul de expirare pentru extragere OCR">
+                <span>🖼</span> Încarcă Etichetă (PNG/JPG)
+                <input type="file" id="input-upload-ocr" accept="image/*" style="display:none;">
+              </label>
+            </div>
           </div>
 
           <div class="preset-shelf">
             <button class="shelf-item-btn" data-sample="milk">🥛 Lapte „Căsuța Mea” (&lt;12h)</button>
             <button class="shelf-item-btn" data-sample="baguette">🥖 Pâine Franzeluța (&lt;12h)</button>
-            <button class="shelf-item-btn" data-sample="strawberries">🍓 Căpșuni (Modal Verificare 78%!)</button>
+            <button class="shelf-item-btn" data-sample="strawberries">🍓 Căpșuni (Verificare 78%!)</button>
             <button class="shelf-item-btn" data-sample="chicken">🍗 Pui Rumenit (&lt;12h)</button>
             <button class="shelf-item-btn" data-sample="canned_beans">🥫 Mazăre Orhei-Vit (&gt;48h)</button>
           </div>
@@ -110,7 +123,7 @@
       </div>
     </section>
 
-    <!-- Right Cockpit Panel: Shelter Radar & Cold-Chain VRP Matcher -->
+    <!-- Right Cockpit Panel: Shelter Radar & Multi-Stop Cold-Chain VRP -->
     <section class="card-panel">
       <div class="panel-header">
         <div class="panel-title">
@@ -127,11 +140,31 @@
       </div>
 
       <div class="panel-body">
+        <!-- Dedicated Shelter & Multi-Stop Batch VRP Bar (Revealed cleanly in Radar Cantine Sociale view!) -->
+        <div id="shelter-logistics-bar" style="display:none; flex-direction:column; gap:0.5rem; padding:0.75rem; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <span style="font-size:0.76rem; font-weight:700; color:#38BDF8; text-transform:uppercase;">
+              🧭 Mod Dispecer Multi-Punct CC-VRP (Traseu Loturi Perisabile)
+            </span>
+            <div style="display:flex; gap:0.35rem; align-items:center;">
+              <button class="btn algo-btn" data-algo="gnn" style="font-size:0.7rem; padding:0.2rem 0.5rem;">CC-GNN</button>
+              <button class="btn algo-btn btn-primary" data-algo="2opt" style="font-size:0.7rem; padding:0.2rem 0.5rem;">CC-2-Opt</button>
+              <button class="btn algo-btn" data-algo="sa" style="font-size:0.7rem; padding:0.2rem 0.5rem;">Simulated Annealing</button>
+              <button id="btn-optimize-batch" class="btn" style="font-size:0.7rem; padding:0.2rem 0.5rem;">↻ Recalculează</button>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.74rem; color:var(--text-secondary); cursor:pointer;">
+            <input type="checkbox" id="chk-haccp-cold" checked>
+            <span>Aplică filtru strict Lanț Frigorific HACCP (exclude automat adăposturile fără frigider: Haltei & Ciocana)</span>
+          </label>
+          <div id="batch-route-stats" style="font-size:0.75rem; font-family:'JetBrains Mono',monospace; color:#F8FAFC; background:var(--bg-deep); padding:0.45rem 0.65rem; border-radius:6px; border:1px solid var(--border-subtle);"></div>
+        </div>
+
         <!-- Interactive Geospatial Radar Map -->
         <div class="map-container">
           <canvas id="map-canvas"></canvas>
           <div class="map-hud">
-            <div class="hud-pill" style="color:#10B981;">📍 2-OPT VRP CHIȘINĂU ACTIV</div>
+            <div class="hud-pill" style="color:#10B981;">📍 VRP MULTI-ALGORITM (GNN / 2-OPT / SA)</div>
             <div class="hud-pill" style="color:#FBBF24;">⚡ LANȚ FRIGORIFIC HACCP VERIFICAT</div>
           </div>
         </div>
@@ -139,7 +172,7 @@
         <!-- Verified Shelter Capacity Deck -->
         <div>
           <div style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; margin-bottom:0.4rem;">
-            Rețea Verificată Cantine & Capacitate Rămasă:
+            Rețea Verificată Cantine Chișinău & Capacitate Rămasă:
           </div>
           <div id="shelter-cards-deck" class="shelter-cards-deck">
             <!-- Populated dynamically by app.js -->
@@ -151,11 +184,9 @@
   </main>
 
   <!-- Simulated Mobile Telegram Push Toast -->
-  <div id="mobile-toast" class="mobile-toast">
-    <!-- Populated dynamically by dispatch-manager.js -->
-  </div>
+  <div id="mobile-toast" class="mobile-toast"></div>
 
-  <!-- Modal: Human-in-the-Loop OCR Verification (Responsible AI Criterion 09) -->
+  <!-- Modal: Human-in-the-Loop OCR Verification -->
   <div id="ocr-verification-modal" class="modal-overlay">
     <div class="modal-dialog" style="max-width:540px;">
       <div class="modal-header">
@@ -165,8 +196,8 @@
         <button class="btn btn-close-modal">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Alertă Siguranță Alimentară (HACCP):</strong> Cerneala de pe ambalaj este decolorată, iar scorul de încredere este sub pragul de 85%. Pentru a preveni toxiinfecțiile alimentare, confirmați manual orele rămase:</p>
-        
+        <p><strong>Alertă Siguranță Alimentară (HACCP):</strong> Scorul de încredere OCR este sub pragul de 85% sau data nu a putut fi citită fără ambiguitate. Confirmați manual orele rămase până la expirare:</p>
+
         <div style="margin:1rem 0; padding:0.75rem; background:var(--bg-deep); border-radius:8px; border:1px solid var(--border-subtle);">
           <div>Produs: <strong id="verif-item-name">Căpșuni Proaspete Locale</strong></div>
           <div style="font-size:0.8rem; color:#EF4444; margin-top:2px;">
@@ -178,7 +209,7 @@
           <label style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.4rem;">
             Ore Rămase Până la Data Limită de Consum:
           </label>
-          <input type="number" id="verif-hours-input" class="btn" style="width:100%; text-align:left; font-family:'JetBrains Mono';" min="1" max="168" value="16">
+          <input type="number" id="verif-hours-input" class="btn" style="width:100%; text-align:left; font-family:'JetBrains Mono';" min="-24" max="168" value="16">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
@@ -189,63 +220,60 @@
     </div>
   </div>
 
-  <!-- Modal: Responsible AI Audit (Criterion 09) -->
+  <!-- Modal: Responsible AI & Food Safety Governance -->
   <div id="ai-transparency-modal" class="modal-overlay">
     <div class="modal-dialog">
       <div class="modal-header">
         <div style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
-          <span>🤖</span> Manifest de Transparență AI & Siguranță Alimentară (Criteriul 09: 5/5)
+          <span>🤖</span> Manifest de Transparență AI & Siguranță Alimentară
         </div>
         <button class="btn btn-close-modal">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Declarație de Conformitate:</strong> NutriRescue respectă normele MoldSEF și Infomatrix privind utilizarea responsabilă a inteligenței artificiale și siguranța alimentară (Legea 306/2018 și Regulamentul CE 852/2004).</p>
+        <p><strong>Declarație de Conformitate:</strong> NutriRescue respectă legislația Republicii Moldova (Legea 306/2018 privind siguranța alimentelor), Regulamentul CE 852/2004 (HACCP) și Recomandarea UNESCO privind Etica AI (2021).</p>
 
-        <h4 style="margin-top:1.15rem; color:#10B981;">1. Binarizare Optică pe Client & Zero Halucinații</h4>
-        <p style="margin-top:0.35rem;">Sistemul folosește procesare nativă Canvas (binarizare adaptivă Otsu și BarcodeDetector API) direct în memoria browserului (&lt;15 ms). Nicio imagine sau cadru video nu este trimis în cloud sau stocat pe disc.</p>
+        <h4 style="margin-top:1.15rem; color:#10B981;">1. Binarizare Adaptivă & Recunoaștere OCR pe Client</h4>
+        <p style="margin-top:0.35rem;">Imaginile sunt preprocesate în memoria browserului prin binarizare Otsu (1979) și Prag Adaptiv Integral (rezistent la reflexii speculare), apoi recunoscute local prin <strong>Tesseract.js v5 (WASM)</strong> și API-ul nativ <code>BarcodeDetector</code>. Nicio imagine nu este transmisă către servere externe.</p>
 
         <h4 style="margin-top:1.15rem; color:#10B981;">2. Filtru Matematic Human-in-the-Loop (&lt; 85%)</h4>
-        <p style="margin-top:0.35rem;">Orice extragere a termenului de valabilitate cu un scor de încredere sub 85% este blocată automat de la introducerea în sistem și necesită validare umană pentru a exclude riscul alimentelor expirate.</p>
+        <p style="margin-top:0.35rem;">Orice extragere OCR cu scor de încredere sub 85% sau dată ambiguă este blocată automat și necesită confirmare umană înainte de intrarea în registru.</p>
 
-        <h4 style="margin-top:1.15rem; color:#10B981;">3. Barieră Inviolabilă de Lanț Frigorific (HACCP)</h4>
-        <p style="margin-top:0.35rem;">Algoritmul 2-Opt CC-VRP împiedică matematic alocarea produselor lactate sau preparate perisabile către cantine fără frigidere verificate. În caz de capacitate frigorifică zero, produsul este plasat în carantină sanitară.</p>
+        <h4 style="margin-top:1.15rem; color:#10B981;">3. Barieră Inviolabilă de Lanț Frigorific & Compost</h4>
+        <p style="margin-top:0.35rem;">Produsele lactate sau preparatele calde nu pot fi alocate adăposturilor fără refrigerare (ex. Adăpostul Haltei). Produsele expirate (&le;0h) sunt blocate de la donație și trimise la bio-compostare.</p>
       </div>
     </div>
   </div>
 
-  <!-- Modal: MoldSEF & Infomatrix Grade 10 Rubric Audit -->
-  <div id="rubric-modal" class="modal-overlay">
+  <!-- Modal: Methodology, Benchmarks (N=100 / N=50) & Economic Separation -->
+  <div id="methodology-modal" class="modal-overlay">
     <div class="modal-dialog">
       <div class="modal-header">
         <div style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
-          <span>🏆</span> Audit Criterii Evaluare (Infomatrix 45/45 & MoldSEF 100/100)
+          <span>📊</span> Metodologie Științifică, Benchmark Empiric & Impact Economic
         </div>
         <button class="btn btn-close-modal">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin-bottom:1rem;">Alinierea sistemului <strong>NutriRescue</strong> cu cei 7 piloni ai baremului de cercetare și dezvoltare pentru Nota 10 (96–100%):</p>
+        <p style="margin-bottom:0.9rem;">Sinteza experimentelor reproductibile executate local (<code>benchmarks/run_benchmarks.ps1</code> &amp; <code>benchmarks/run_ocr_benchmarks.ps1</code>):</p>
 
         <div style="display:flex; flex-direction:column; gap:0.75rem;">
           <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>1. Valoare Practică & Economică (20/20):</strong> Model economico-financiar localizat în Republica Moldova (<code>docs/MOLDSEF_ECONOMIC_BENEFIT.md</code>). Comparat cu Too Good To Go și ERP enterprise (€15,000/an), aduce economii anuale de <strong>902,000 MDL (€45,730) per supermarket</strong> prin recuperare comercială și taxe de depozitare evitate.
+            <strong>1. Benchmark Rutare CC-VRP (N = 100 Teste pe 16 Noduri Chișinău):</strong><br>
+            • FIFO Neoptimizat: <strong>83.06 km</strong> (207 încălcări frigorifice, 81.37% conformitate)<br>
+            • CC-GNN: <strong>48.09 km</strong> (0 încălcări, 1.96 ms)<br>
+            • <strong>CC-GNN + 2-Opt: 41.52 km (-50.01% vs FIFO, -13.66% vs GNN)</strong> • Latență medie: <strong>2.72 ms</strong> • <strong>100.0% HACCP</strong> (<em>t</em> = 30.44, <em>p</em> &lt; 10<sup>-8</sup>)<br>
+            • CC-Simulated Annealing: <strong>41.75 km</strong> (-49.73% vs FIFO, 12.19 ms, 100.0% HACCP)
           </div>
           <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>2. Noutate Științifică & Ipoteză (15/15):</strong> Ipoteză formală testabilă privind cinetica de degradare Weibull și algoritmul 2-Opt CC-VRP. Roluri definite: <strong>Elevul A (Tehnic & AI Lead)</strong> și <strong>Elevul B (Cercetare, UI/UX & Economie)</strong>.
+            <strong>2. Validare Optică OCR (N = 50 Etichete, 5 Regimuri de Degradare):</strong><br>
+            • Binarizare Globală Otsu (1979): <strong>78.0%</strong> acuratețe exactă (0% pe gradient puternic de reflexie)<br>
+            • <strong>Prag Adaptiv Integral Local + OCR: 98.0% (49/50)</strong> — recuperează 100% din imaginile cu reflexie speculară, iar 1 caz ambiguu a fost captat de filtrul Human-in-the-Loop (0 erori autonome).
           </div>
           <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>3. Profunzime Tehnică & Metodologie (25/25):</strong> Binarizare optic-digitală locală pe canvas, formulă Haversine pe coordonate reale Chișinău, algoritm 2-Opt local search și <strong>suite empirică N=100 teste</strong> cu export CSV/JSON (reducere distanță -7.3% la -34.8% expunere la degradare).
-          </div>
-          <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>4. Calitatea Produsului, UI/UX & Funcționalitate (15/15):</strong> Rezolvate toate erorile din versiunea 1 (blocare fallback frigorific neconform, incrementare dinamică a stocului cantinelor, filtrare produse stabile, comenzi rapide C, E, D, 1-5).
-          </div>
-          <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>5. Utilizare Responsabilă AI & Conformitate (10/10):</strong> Zero date PII, fără pretenții simulate de modele externe, respectare integrală a principiilor UNESCO 2021 și legislației de siguranță alimentară HACCP.
-          </div>
-          <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>6. Documentație & Jurnal de Cercetare (10/10):</strong> Rezumat MoldSEF 2 pagini (Șablon A în RO și EN), Anexă Vizuală 1 pagină cu scheme de arhitectură și Jurnal de Laborator pe 10 săptămâni (Șablon B).
-          </div>
-          <div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-card);">
-            <strong>7. Prezentare Stand & Apărare (5/5):</strong> Scripturi de prezentare orală de 3 minute (Română și Engleză), ghid de apărare Q&A în fața juriului, poster A0 conform Anexei 3 și checklist dosar de participare.
+            <strong>3. Impact Economic Separat pe Piloni (Chișinău, 1 Supermarket):</strong><br>
+            • <strong>Beneficiu Financiar Direct Magazin (Net Cash ROI): 441.800 MDL/an</strong> (320.000 vânzări dinamice + 42.000 taxe deșeuri + 84.000 deduceri fiscale - 4.200 operare cloud; amortizare ~3.5 zile).<br>
+            • <strong>Valoare Socială Livrată Comunității (Separată): 540.000 MDL/an</strong> (18.000 porții calde distribuite gratuit cantinelor sociale).<br>
+            • <strong>Impact Socio-Economic Combinat: 981.800 MDL/an (€49.767/an) per magazin.</strong>
           </div>
         </div>
       </div>

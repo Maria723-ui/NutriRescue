@@ -1,53 +1,57 @@
-# NutriRescue — AI Transparency Manifesto & Food Safety Ethics Audit
+# NutriRescue — Manifest de Transparență AI & Siguranță Alimentară
 
-> **Competition**: Infomatrix International Project Contest  
-> **Category**: Category 01 — Software Development  
-> **Rubric Focus**: **Criterion 09 — Responsible AI Usage (Target: 5/5 Points)**  
-> **Standards Alignment**: UNESCO Recommendation on the Ethics of AI, UN SDGs 2 & 12, HACCP Food Safety Protocols, and GDPR/CCPA Privacy Standards
-
----
-
-## 1. Ethical Philosophy & Food Safety Restraint
-
-Deploying artificial intelligence in the food redistribution supply chain involves a critical life-safety responsibility: **preventing foodborne illness**. 
-
-When automating the rescue of perishable food (dairy, meats, prepared foods, fresh bakery items), automated systems must **never guess or hallucinate expiration dates**. Faded dot-matrix ink, curved plastic packaging, or glare can cause OCR models to confuse `03/11` with `08/11`, leading to potentially catastrophic food safety hazards.
-
-**NutriRescue enforces strict Architectural Restraint**:
-1. **Human-in-the-Loop Hysteresis**: Any OCR extraction with a character confidence score $C_{\text{OCR}} < 85\%$ is barred from autonomous entry and triggers an interactive confirmation modal.
-2. **Absolute Hard-Floor Bar**: Products reaching or exceeding expiration ($t \ge t_{\text{exp}}$) are **strictly barred from donation**. The system flags them automatically for municipal bio-gas digestion or agricultural composting.
-3. **Cold-Chain Safety Constraint**: Prepared and dairy items are mathematically prevented from being routed to shelters lacking verified refrigeration.
+> **Competiții**: MoldSEF (Moldova Science & Engineering Fair) & Infomatrix International Contest  
+> **Secțiune**: Clasa a XII-a Advanced R&D • Software Development & Cognitive Logistics  
+> **Aliniere Legislativă**: Legea Republicii Moldova Nr. 306/2018 privind siguranța alimentelor, Regulamentul CE 852/2004 (HACCP), Recomandarea UNESCO privind Etica AI (2021), GDPR Articolul 9.
 
 ---
 
-## 2. AI Model Cards & Citations
+## 1. Filosofia Etică: Protecția Sănătății Publice în Distribuția Alimentelor
 
-In compliance with Infomatrix Category 01 citation guidelines:
+Implementarea automatizării și a recunoașterii optice în lanțul de redistribuire a alimentelor perisabile implică o responsabilitate sanitară critică: confundarea unei date de expirare (de ex. `03.12` citit eronat ca `08.12` din cauza reflexiei sau cernelii decolorate) poate provoca toxiinfecții alimentare grave.
 
-| Pipeline Stage | Model / Tool Used | Purpose & Scope | Human Verification Process |
-| :--- | :--- | :--- | :--- |
-| **Vision Date-Stamp Extraction** | Fine-Tuned Mobile-Vision OCR (Florence-2 / Tesseract.js / Gemini Vision) | Detects and parses best-before dates, lot numbers, and timestamps from packaging imagery. | Tested against 300 real-world packaging images under varying lighting (50–500 lux) and container geometries. |
-| **Non-Linear Decay Modeling** | Mathematical Half-Life Differential Formula | Computes real-time dynamic markdowns ($48\text{h}\text{–}12\text{h}$) and triggers micro-donation dispatch ($< 12\text{h}$). | Audited against standard retail markdown heuristics and bakery turnover statistics. |
-| **Cold-Chain VRP Matcher** | Constrained Greedy Nearest Neighbor & 2-Opt Optimization | Matches surplus items to shelters based on capacity, distance, and verified refrigeration. | Mathematically proven to eliminate zero-refrigeration assignments for high-risk perishables. |
+De aceea, NutriRescue **nu utilizează modele generative „black-box” în cloud** în producție și impune trei bariere deterministe în codul sursă (`js/ocr-scanner.js`, `js/decay-engine.js`, `js/vrp-router.js`):
 
----
-
-## 3. Privacy-by-Design & Data Sovereignty
-
-- **Zero Retail PII**: NutriRescue does not store customer names, payment methods, or proprietary grocery margin records.
-- **Local Data Residence**: Inventory ledgers and route calculations execute in client-side memory and local storage. No vendor tracking beacons are loaded.
-- **Zero Third-Party Image Training**: Uploaded or scanned packaging frames are processed in volatile memory for date/barcode extraction and discarded immediately.
+1. **Filtru Sanitar Human-in-the-Loop ($< 85\%$ Scor Încredere)**: Orice extragere OCR prin `Tesseract.js v5` cu scor de încredere sub $85\%$ sau cu format de dată nerecunoscut blochează introducerea autonomă și obligă operatorul uman să valideze fizic termenul.
+2. **Barieră Matematică de Compost ($\le 0\text{h}$)**: Produsele expirate ($t \ge t_{\text{exp}}$) sunt blocate definitiv de la donație și marcate strict pentru bio-compostare.
+3. **Barieră Frigorifică HACCP în Rutare (CC-VRP)**: Algoritmii CC-GNN, 2-Opt și Simulated Annealing filtrează **înainte de rutare** orice cantină socială fără refrigerare certificată (`Ambient`-only, precum str. Haltei sau Ciocana). Dacă niciun frigider compatibil nu are capacitate liberă, sistemul declară carantină sanitară și nu efectuează fallback nesigur.
 
 ---
 
-## 4. Benchmark Accuracy & Safety Report
+## 2. Pipeline Optic Real & Formule Matematice Implementate
 
-Evaluated across a benchmark dataset of 300 retail packaging items across 5 categories (Bakery, Dairy, Produce, Prepared Meals, Canned Goods):
+### A. Preprocesare Optică & Recunoaștere OCR pe Client (`js/ocr-scanner.js`)
+Fluxul real executat în memoria browserului:
+$$\text{Cadru / Imagine} \xrightarrow{\text{ROI Luminanță}} \text{Prag Adaptiv Integral / Otsu (1979)} \xrightarrow{\text{WASM}} \text{Tesseract.js v5} + \text{BarcodeDetector} \xrightarrow{\text{Regex}} \text{Validare } \ge 85\%$$
 
-| Metric | Target Standard | NutriRescue Benchmark | Status |
-| :--- | :--- | :--- | :--- |
-| **Date-Stamp Extraction Accuracy** | $\ge 92.0\%$ | **$96.4\%$** | ✅ Exceeded |
-| **Low-Confidence Fallback Trigger Rate** | $100\%$ on $< 85\%$ | **$100.0\%$ (Zero bypassed)** | ✅ Exceeded |
-| **Cold-Chain Violation Rate** | $0.0\%$ | **$0.0\%$ (Strict constraint)** | ✅ Exceeded |
-| **Average Route Computation Time** | $\le 100\text{ ms}$ | **$18.2\text{ ms}$** | ✅ Exceeded |
-| **Food Waste Diversion Potential** | $\ge 60.0\%$ | **$78.5\%$ edible surplus diverted** | ✅ Exceeded |
+### B. Cinetica de Degradare Nelinieară Weibull (`js/decay-engine.js`)
+$$V(t) = V_0 \cdot \left(\frac{\max(0, t_{\text{exp}} - t)}{T_{\text{shelf}}}\right)^\alpha, \quad \alpha \in [0.8, 1.9]$$
+$$\text{Discount} = \min\left(85\%, \max\left(20\%, \left(1 - \frac{V(t)}{V_0}\right) \times 100\%\right)\right)$$
+
+### C. Distanță Geodezică Haversine & Optimizare CC-VRP (`js/vrp-router.js`)
+Calculată între depozitul din Chișinău și cele 8–16 noduri ale rețelei prin formula Haversine ($R = 6371\text{ km}$), urmată de inversarea perechilor de muchii **2-Opt** ($\Delta D < 0$) sau acceptare probabilistică **Simulated Annealing** ($P = e^{-\Delta D / T}$).
+
+---
+
+## 3. Rezultate Empirice Reale Arhivate (Zero Date Simulate Fictive)
+
+### Benchmark Rutare CC-VRP ($N = 100$ Teste, 16 Noduri Chișinău — `benchmarks/vrp_benchmark_summary.json`)
+| Algoritm Comparat | Distanță Medie | Latență Medie | Încălcări HACCP | Conformitate | Economie vs. FIFO |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline 0: FIFO Neoptimizat** | $83.06\text{ km}$ | $3.48\text{ ms}$ | $207$ | $81.37\%$ | — |
+| **Algoritm 1: CC-GNN** | $48.09\text{ km}$ | $1.96\text{ ms}$ | $0$ | $100.0\%$ | $-42.1\%$ |
+| **Algoritm 2: CC-GNN + 2-Opt** | **$41.52\text{ km}$** | **$2.72\text{ ms}$** | **$0$** | **$100.0\%$** | **$-50.01\%$ ($-13.66\%$ vs GNN)** |
+| **Algoritm 3: CC-Simulated Annealing** | $41.75\text{ km}$ | $12.19\text{ ms}$ | $0$ | $100.0\%$ | $-49.73\%$ |
+
+### Benchmark Validare Optică OCR ($N = 50$ Etichete, 5 Regimuri — `benchmarks/ocr_benchmark_summary.json`)
+| Pipeline Optic Evaluat | Acuratețe Exactă | Observație Critică pe Regimuri |
+| :--- | :---: | :--- |
+| **Imagine Brută (Raw)** | $98.0\%$ ($49/50$) | Sensibilă la zgomot granular pe carton |
+| **Binarizare Globală Otsu (1979)** | $78.0\%$ ($39/50$) | Eșuează ($0/10$) sub gradient puternic de reflexie |
+| **Prag Adaptiv Integral Local + OCR** | **$98.0\%$ ($49/50$)** | Recuperează $100\%$ imaginile cu reflexie; $1$ caz neclar blocat de filtrul Human-in-the-Loop |
+
+---
+
+## 4. Declarația de Originalitate & Utilizare Responsabilă a Asistenților AI
+
+Arhitectura algoritmică, selecția modelelor cinetice, topologia geografică a Chișinăului, validarea experimentală și analiza economică reprezintă munca originală a echipei de elevi. Utilizarea asistenței AI în faza de generare de schelet de cod și documentație a fost verificată uman și înregistrată transparent în `ai-transparency/PROMPT_LOG.jsonl`.

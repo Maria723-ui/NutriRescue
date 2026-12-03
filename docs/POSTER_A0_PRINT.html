@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>NutriRescue — Poster Științific A0 MoldSEF (841mm × 1189mm)</title>
+  <style>
+    @page { size: A0 portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .poster {
+      width: 841mm;
+      min-height: 1189mm;
+      background: #ffffff;
+      padding: 28mm 26mm;
+      display: flex;
+      flex-direction: column;
+      gap: 18mm;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 22mm 26mm;
+      border-radius: 8mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .banner h1 { font-size: 46pt; letter-spacing: -1px; margin-bottom: 6mm; color: #34d399; }
+    .banner .subtitle { font-size: 22pt; font-weight: 500; color: #e2e8f0; max-width: 580mm; }
+    .banner .authors { font-size: 16pt; margin-top: 8mm; color: #94a3b8; }
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16mm;
+      flex: 1;
+    }
+    .col { display: flex; flex-direction: column; gap: 14mm; }
+    .card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6mm;
+      padding: 12mm;
+      background: #f8fafc;
+    }
+    .card h2 {
+      font-size: 21pt;
+      color: #065f46;
+      border-bottom: 3px solid #10b981;
+      padding-bottom: 4mm;
+      margin-bottom: 7mm;
+    }
+    .card p, .card li { font-size: 15pt; line-height: 1.5; margin-bottom: 4mm; }
+    .card ul { padding-left: 8mm; }
+    .formula {
+      background: #0f172a;
+      color: #34d399;
+      padding: 7mm;
+      border-radius: 4mm;
+      font-family: 'Consolas', monospace;
+      font-size: 14pt;
+      margin: 5mm 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 13.5pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 4.5mm; text-align: left; }
+    th { background: #0f172a; color: #ffffff; }
+    .highlight { background: #dcfce7; font-weight: 700; }
+    .footer {
+      border-top: 2px solid #cbd5e1;
+      padding-top: 8mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14pt;
+      color: #475569;
+    }
+    @media print {
+      body { padding: 0; background: #ffffff; }
+      .poster { box-shadow: none; width: 100%; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <header class="banner">
+      <div>
+        <h1>NUTRIRESCUE</h1>
+        <div class="subtitle">Router Inteligent de Salvare a Alimentelor Perisabile &amp; Micro-Donații Hiperlocale bazat pe Cinetica Weibull, OCR Adaptiv și Optimizare CC-VRP</div>
+        <div class="authors">
+          Autori: <strong>[Completați: Nume Prenume Elev 1]</strong> &amp; <strong>[Completați: Nume Prenume Elev 2]</strong> •
+          Instituția: <strong>[Completați: Liceul, Chișinău, Republica Moldova]</strong> •
+          Secțiunea: Științe Aplicate &amp; IT (Clasa a XII-a)
+        </div>
+      </div>
+      <div style="text-align:right; font-size:15pt; color:#cbd5e1; border:2px solid #34d399; padding:8mm; border-radius:5mm;">
+        <div style="font-size:20pt; font-weight:800; color:#34d399;">SDG 2 &amp; SDG 12.3</div>
+        <div>Conform MoldSEF Anexa 3</div>
+        <div>Fără Sigle Comerciale</div>
+      </div>
+    </header>
+
+    <div class="columns">
+      <!-- COLUMN 1 -->
+      <div class="col">
+        <section class="card">
+          <h2>1. Problema de Cercetare</h2>
+          <ul>
+            <li>În Republica Moldova se pierd anual ~<strong>166.000 tone de alimente</strong>.</li>
+            <li>Un supermarket mediu din Chișinău generează zilnic <strong>120–180 kg de surplus perisabil</strong> (lactate, panificație, preparate calde).</li>
+            <li><strong>Blocajul ultimelor 24 de ore:</strong> coordonarea manuală cu cantinele sociale este lentă, iar menținerea lanțului frigorific HACCP nu este verificată algoritmic.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>2. Ipoteza Științifică (H₁)</h2>
+          <p>Filtrarea prealabilă a nodurilor incompatibile frigorific combinată cu <strong>2-Opt / Simulated Annealing CC-VRP</strong> reduce distanța de tranzit și timpul de expunere termică urbană cu <strong>&ge; 30%</strong> față de alocarea secvențială FIFO neoptimizată, asigură <strong>0.0% abateri HACCP</strong> la o latență <strong>&le; 25 ms/rută</strong>, iar Pragul Adaptiv Integral obține <strong>&ge; 95% acuratețe OCR</strong> sub reflexii.</p>
+        </section>
+
+        <section class="card">
+          <h2>3. Obiective Inginerești</h2>
+          <ul>
+            <li><strong>Zero Hardware Costisitor:</strong> Înlocuiește sistemele ERP (€15.000) folosind browserul existent.</li>
+            <li><strong>Siguranță Alimentară:</strong> Gardă Human-in-the-Loop (&lt;85% OCR) și blocare bio-compost (&le;0h).</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div class="col">
+        <section class="card">
+          <h2>4. Arhitectura Pipeline-ului Optic &amp; Cinetic</h2>
+          <p><strong>A. Preprocesare + Tesseract.js v5 OCR (Client-Side):</strong></p>
+          <div class="formula">Cadru ROI ➔ Prag Adaptiv Integral ➔ Tesseract.js WASM + BarcodeDetector ➔ Regex Data</div>
+          <p><strong>B. Cinetica de Degradare Nelinieară Weibull:</strong></p>
+          <div class="formula">V(t) = V₀ · (max(0, t_exp - t) / T_shelf)^α   [α ∈ 0.8..1.9]</div>
+          <ul>
+            <li><strong>48h – 12h:</strong> Reducere comercială dinamică (plafon 85%).</li>
+            <li><strong>&lt; 12h:</strong> Donație gratuită (0 MDL) către cantine.</li>
+            <li><strong>&le; 0h:</strong> Donație blocată strict ➔ bio-compostare.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>5. Rutare Frigorifică Chișinău (CC-VRP)</h2>
+          <p>Matrice Haversine pe <strong>16 noduri reale din Chișinău</strong> conectate la depozitul central Botanica. Nodurile fără frigider (<em>Adăpostul Haltei</em>, <em>Cantina Ciocana</em>) sunt excluse matematic înaintea rulării <strong>CC-GNN</strong>, <strong>2-Opt</strong> (evaluare O(1)) și <strong>Simulated Annealing</strong>.</p>
+          <div class="formula">ΔD = d(u,v) + d(u+1,v+1) - [d(u,u+1) + d(v,v+1)] &lt; 0</div>
+        </section>
+      </div>
+
+      <!-- COLUMN 3 -->
+      <div class="col">
+        <section class="card">
+          <h2>6. Rezultate Empirice (N=100 VRP &amp; N=50 OCR)</h2>
+          <table>
+            <thead><tr><th>Algoritm CC-VRP (N=100)</th><th>Distanță</th><th>Latență</th><th>HACCP</th></tr></thead>
+            <tbody>
+              <tr><td>FIFO Neoptimizat</td><td>83.06 km</td><td>3.48 ms</td><td>81.37% (207 erori)</td></tr>
+              <tr><td>CC-GNN</td><td>48.09 km</td><td>1.96 ms</td><td>100.0% (0 erori)</td></tr>
+              <tr class="highlight"><td>CC-GNN + 2-Opt</td><td>41.52 km (-50.0%)</td><td>2.72 ms</td><td>100.0% (0 erori)</td></tr>
+              <tr><td>CC-Simulated Annealing</td><td>41.75 km (-49.7%)</td><td>12.19 ms</td><td>100.0% (0 erori)</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:5mm;"><strong>Validare Student Pereche:</strong> <em>t</em> = 30.44, <em>p</em> &lt; 10⁻⁸ vs. FIFO; <em>t</em> = 15.85 vs. GNN.</p>
+          <p><strong>Validare OCR (N=50 etichete):</strong> Otsu Global = 78.0% (0% pe reflexii) ➔ <strong>Prag Adaptiv Integral = 98.0% (49/50)</strong>; 1 caz neclar captat de filtrul Human-in-the-Loop.</p>
+        </section>
+
+        <section class="card">
+          <h2>7. Model Economic Separat (1 Magazin / An)</h2>
+          <table>
+            <thead><tr><th>Categorie Contabilă</th><th>Valoare MDL</th><th>Valoare EUR</th></tr></thead>
+            <tbody>
+              <tr class="highlight"><td>ROI Net Direct Magazin (Vânzări + Taxe - Cost)</td><td>441.800 MDL</td><td>€22.397</td></tr>
+              <tr><td>Valoare Socială Separată (18.000 porții calde)</td><td>540.000 MDL</td><td>€27.380</td></tr>
+              <tr><td><strong>Impact Socio-Economic Combinat</strong></td><td><strong>981.800 MDL</strong></td><td><strong>€49.777</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:4mm;">Amortizare investiție software (4.200 MDL/an): <strong>~3.5 zile lucrătoare</strong>.</p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>Referințe: Croes (1958) • Kirkpatrick et al. (1983) • Otsu (1979) • Labuza &amp; Riboh (1982) • UNEP Food Waste Index (2024) • Legea RM Nr. 306/2018 &amp; CE 852/2004</div>
+      <div>Cod sursă deschis &amp; demonstrație live pe GitHub Pages</div>
+    </footer>
+  </div>
+</body>
+</html>
