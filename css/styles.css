@@ -472,6 +472,12 @@ body {
   border: 1px solid var(--eco-green);
 }
 
+.tag-compost {
+  background: rgba(100, 116, 139, 0.22);
+  color: #CBD5E1;
+  border: 1px solid #64748B;
+}
+
 /* ==========================================================================
    VRP ROUTER & SHELTER RADAR CANVAS
    ========================================================================== */
@@ -521,6 +527,12 @@ body {
   border-color: #10B981;
   background: rgba(16, 185, 129, 0.08);
   box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.shelter-card.full {
+  opacity: 0.55;
+  border-color: #EF4444;
+  background: rgba(239, 68, 68, 0.06);
 }
 
 .shelter-name {

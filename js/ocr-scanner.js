@@ -212,7 +212,10 @@ export class OcrScanner {
     }
 
     const r = 12;
-    const cBias = 0.88;
+    const overallMean = integral[h * stride + w] / n;
+    const isDarkBg = overallMean < 130;
+    const cBias = isDarkBg ? 1.12 : 0.88;
+
     for (let y = 0; y < h; y++) {
       const y1 = Math.max(0, y - r);
       const y2 = Math.min(h - 1, y + r);
@@ -224,7 +227,10 @@ export class OcrScanner {
                   - integral[y1 * stride + (x2 + 1)]
                   - integral[(y2 + 1) * stride + x1]
                   + integral[y1 * stride + x1];
-        const val = (gray[y * w + x] * count < sum * cBias) ? 0 : 255;
+        const isForeground = isDarkBg
+          ? (gray[y * w + x] * count > sum * cBias)
+          : (gray[y * w + x] * count < sum * cBias);
+        const val = isForeground ? 0 : 255;
         const idx = (y * w + x) * 4;
         data[idx] = data[idx + 1] = data[idx + 2] = val;
       }
@@ -372,13 +378,22 @@ export class OcrScanner {
       } catch (e) { /* Ignore */ }
     }
 
-    // 2. Run Tesseract.js v5 WASM OCR when loaded
+    // 2. Run local offline Tesseract.js v5 WASM OCR when loaded
     if (typeof window.Tesseract !== 'undefined') {
-      engineUsed = 'Tesseract.js v5 (WASM) + Binarizare Adaptivă';
+      engineUsed = 'Tesseract.js v5 Offline (WASM) + Prag Adaptiv';
       try {
-        const res = await window.Tesseract.recognize(targetCanvas, 'eng', {
-          tessedit_char_whitelist: '0123456789./-:EXPBBVALABILDATUSEY '
-        });
+        if (!this.tesseractWorker) {
+          this.tesseractWorker = await window.Tesseract.createWorker('eng', 1, {
+            workerPath: './vendor/tesseract/worker.min.js',
+            corePath: './vendor/tesseract/core',
+            langPath: './vendor/tesseract/lang',
+            gzip: true
+          });
+          await this.tesseractWorker.setParameters({
+            tessedit_char_whitelist: '0123456789./-:ABCDEFGHIJKLMNOPQRSTUVWXYZ '
+          });
+        }
+        const res = await this.tesseractWorker.recognize(targetCanvas);
         recognizedText = (res.data.text || '').trim();
         ocrConfidence = Math.round(res.data.confidence || 0);
       } catch (e) {

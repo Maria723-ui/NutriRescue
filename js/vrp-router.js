@@ -257,24 +257,55 @@ export class VrpRouter {
   }
 
   /**
-   * Solves Multi-Stop Cold-Chain VRP across eligible Chișinău shelters
-   * Supports 'gnn' (Greedy Nearest Neighbor), '2opt' (GNN + 2-Opt Local Search), and 'sa' (Simulated Annealing)
+   * Solves Inventory-Aware Multi-Stop Cold-Chain VRP across eligible Chișinău shelters.
+   * Allocates only the shelters needed to absorb active rescue inventory weights (batchDemandKg),
+   * strictly respecting HACCP refrigeration before running 'gnn', '2opt', or 'sa'.
    */
-  optimizeMultiStopBatch(algorithm = '2opt', requiresCold = true) {
+  optimizeMultiStopBatch(algorithm = '2opt', requiresCold = true, activeInventory = []) {
     const t0 = performance.now();
 
+    const rescueItems = (activeInventory || []).filter(i => i.status === 'rescue');
+    const batchDemandKg = rescueItems.length > 0
+      ? parseFloat(rescueItems.reduce((sum, i) => sum + (i.weightKg || 1.0), 0).toFixed(2))
+      : 0;
+    const batchNeedsCold = requiresCold || rescueItems.some(i => i.coldChain === 'Chilled');
+
     // Step 1: Strictly pre-filter eligible nodes BEFORE routing
-    const eligible = this.shelters.filter(s => {
-      const hasCold = !requiresCold || s.coldChain.includes('Chilled');
+    const eligibleAll = this.shelters.filter(s => {
+      const hasCold = !batchNeedsCold || s.coldChain.includes('Chilled');
       const hasCap = (s.capacityKg - s.currentInventoryKg) >= 1.0;
       return hasCold && hasCap;
     });
+
+    // Step 2: Inventory-aware capacity allocation (select stops needed for active rescue batch)
+    let eligible = [];
+    let allocatedCapacityKg = 0;
+    if (batchDemandKg > 0) {
+      const ranked = [...eligibleAll].sort((a, b) => {
+        const scoreA = (a.capacityKg - a.currentInventoryKg) / Math.pow(Math.max(0.4, a.distanceKm), 1.6);
+        const scoreB = (b.capacityKg - b.currentInventoryKg) / Math.pow(Math.max(0.4, b.distanceKm), 1.6);
+        return scoreB - scoreA;
+      });
+      for (const s of ranked) {
+        eligible.push(s);
+        allocatedCapacityKg += Math.max(0, s.capacityKg - s.currentInventoryKg);
+        if (allocatedCapacityKg >= batchDemandKg && eligible.length >= Math.min(2, ranked.length)) {
+          break;
+        }
+      }
+    } else {
+      eligible = eligibleAll;
+      allocatedCapacityKg = eligibleAll.reduce((sum, s) => sum + Math.max(0, s.capacityKg - s.currentInventoryKg), 0);
+    }
+    allocatedCapacityKg = parseFloat(allocatedCapacityKg.toFixed(1));
 
     if (eligible.length < 2) {
       this.activeRouteStops = eligible;
       return {
         algorithm,
         stops: eligible,
+        batchDemandKg,
+        allocatedCapacityKg,
         totalDistanceKm: parseFloat(this.calcRouteDistance(eligible).toFixed(2)),
         fifoDistanceKm: parseFloat(this.calcRouteDistance(eligible).toFixed(2)),
         savedVsFifoPct: 0,
@@ -365,12 +396,14 @@ export class VrpRouter {
     const savedVsFifoPct = fifoDistanceKm > 0 ? ((fifoDistanceKm - totalDistanceKm) / fifoDistanceKm) * 100 : 0;
 
     // Verify 0 cold-chain violations dynamically
-    const coldChainViolations = finalStops.filter(s => requiresCold && !s.coldChain.includes('Chilled')).length;
+    const coldChainViolations = finalStops.filter(s => batchNeedsCold && !s.coldChain.includes('Chilled')).length;
 
     this.activeRouteStops = finalStops;
     this.activeRouteMetric = {
       algorithm,
       stops: finalStops,
+      batchDemandKg,
+      allocatedCapacityKg,
       totalDistanceKm: parseFloat(totalDistanceKm.toFixed(2)),
       fifoDistanceKm: parseFloat(fifoDistanceKm.toFixed(2)),
       savedVsFifoPct: parseFloat(savedVsFifoPct.toFixed(1)),

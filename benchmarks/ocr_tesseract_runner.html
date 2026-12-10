@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>NutriRescue — Real Offline Tesseract.js v5 OCR Validation Suite (N=25)</title>
+  <script src="../vendor/tesseract/tesseract.min.js"></script>
+</head>
+<body style="font-family:monospace; background:#0b1120; color:#e2e8f0; padding:20px;">
+  <h2>NutriRescue Real Offline Tesseract.js v5 Benchmark (N=25 Degraded Packaging Labels)</h2>
+  <p id="status">Initializing offline Tesseract.js worker...</p>
+  <pre id="ocr-summary-out"></pre>
+  <pre id="ocr-csv-out"></pre>
+  <script type="module">
+    import { OcrScanner } from '../js/ocr-scanner.js';
+
+    const CASES = [
+      { regime: 'CurvedMilkPouch', bg: '#1e3a8a', ink: '#e2e8f0', glare: true, text: 'EXP: 04.12.2026', expected: '04.12.2026' },
+      { regime: 'CurvedMilkPouch', bg: '#1d4ed8', ink: '#f1f5f9', glare: true, text: 'EXP: 15.12.2026', expected: '15.12.2026' },
+      { regime: 'CurvedMilkPouch', bg: '#0f172a', ink: '#cbd5e1', glare: true, text: 'BB: 27.11.2026', expected: '27.11.2026' },
+      { regime: 'CurvedMilkPouch', bg: '#1e40af', ink: '#dbeafe', glare: true, text: 'EXP: 19.12.2026', expected: '19.12.2026' },
+      { regime: 'CurvedMilkPouch', bg: '#1e293b', ink: '#e2e8f0', glare: true, text: 'DATA: 09.12.2026', expected: '09.12.2026' },
+      { regime: 'KraftBreadBag', bg: '#92400e', ink: '#fef3c7', glare: false, noise: true, text: 'EXP: 03.12.2026', expected: '03.12.2026' },
+      { regime: 'KraftBreadBag', bg: '#78350f', ink: '#fde68a', glare: false, noise: true, text: 'BB: 08.12.2026', expected: '08.12.2026' },
+      { regime: 'KraftBreadBag', bg: '#b45309', ink: '#fffbeb', glare: true, noise: true, text: 'EXP: 11.12.2026', expected: '11.12.2026' },
+      { regime: 'KraftBreadBag', bg: '#a16207', ink: '#fef9c3', glare: true, noise: true, text: 'DATA: 14.12.2026', expected: '14.12.2026' },
+      { regime: 'KraftBreadBag', bg: '#854d0e', ink: '#fef08a', glare: false, noise: true, text: 'EXP: 21.12.2026', expected: '21.12.2026' },
+      { regime: 'FadedDotMatrix', bg: '#e2e8f0', ink: '#94a3b8', glare: false, text: 'EXP: 04.12.2026', expected: '04.12.2026' },
+      { regime: 'FadedDotMatrix', bg: '#f1f5f9', ink: '#9ca3af', glare: true, text: 'BB: 12.12.2026', expected: '12.12.2026' },
+      { regime: 'FadedDotMatrix', bg: '#cbd5e1', ink: '#64748b', glare: true, text: 'EXP: 18.12.2026', expected: '18.12.2026' },
+      { regime: 'FadedDotMatrix', bg: '#e5e7eb', ink: '#9ca3af', glare: false, text: 'BEST: 22.12.2026', expected: '22.12.2026' },
+      { regime: 'FadedDotMatrix', bg: '#f8fafc', ink: '#94a3b8', glare: true, text: 'EXP: 29.12.2026', expected: '29.12.2026' },
+      { regime: 'SpecularGlare', bg: '#f8fafc', ink: '#334155', glare: true, text: 'EXP: 05.12.2026', expected: '05.12.2026' },
+      { regime: 'SpecularGlare', bg: '#fef2f2', ink: '#475569', glare: true, text: 'BB: 16.12.2026', expected: '16.12.2026' },
+      { regime: 'SpecularGlare', bg: '#ecfdf5', ink: '#1e293b', glare: true, text: 'EXP: 24.12.2026', expected: '24.12.2026' },
+      { regime: 'SpecularGlare', bg: '#fffbeb', ink: '#334155', glare: true, text: 'DATA: 28.12.2026', expected: '28.12.2026' },
+      { regime: 'SpecularGlare', bg: '#f0f9ff', ink: '#334155', glare: true, text: 'EXP: 30.12.2026', expected: '30.12.2026' },
+      { regime: 'MonthAbbrevStamp', bg: '#ffffff', ink: '#0f172a', glare: false, text: 'EXP: 15.DEC.2026', expected: '15.DEC.2026' },
+      { regime: 'MonthAbbrevStamp', bg: '#f1f5f9', ink: '#334155', glare: true, text: 'BB: 04.NOV.2026', expected: '04.NOV.2026' },
+      { regime: 'MonthAbbrevStamp', bg: '#e2e8f0', ink: '#1e293b', glare: true, text: 'BEST: 19.JAN.2027', expected: '19.JAN.2027' },
+      { regime: 'MonthAbbrevStamp', bg: '#f8fafc', ink: '#475569', glare: true, text: 'EXP: 22.FEB.2027', expected: '22.FEB.2027' },
+      { regime: 'MonthAbbrevStamp', bg: '#ffffff', ink: '#64748b', glare: false, text: 'BB: 10.MAR.2027', expected: '10.MAR.2027' }
+    ];
+
+    function renderPackagingCanvas(c) {
+      const cv = document.createElement('canvas');
+      cv.width = 420;
+      cv.height = 120;
+      const ctx = cv.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      if (c.glare) {
+        const grad = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+        grad.addColorStop(0, 'rgba(255,255,255,0.65)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.28)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, cv.width, cv.height);
+      }
+
+      if (c.noise) {
+        for (let i = 0; i < 650; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.16)' : 'rgba(255,255,255,0.16)';
+          ctx.fillRect((i * 73) % 420, (i * 41) % 120, 2, 2);
+        }
+      }
+
+      ctx.fillStyle = c.ink;
+      ctx.font = 'bold 28px Arial, sans-serif';
+      ctx.fillText(c.text, 44, 70);
+      return cv;
+    }
+
+    function normalizeParsed(parsed) {
+      if (!parsed) return '';
+      return `${String(parsed.day).padStart(2, '0')}.${String(parsed.month).padStart(2, '0')}.${parsed.year}`;
+    }
+
+    const dummyVideo = document.createElement('video');
+    const dummyCanvas = document.createElement('canvas');
+    const scanner = new OcrScanner(dummyCanvas, dummyVideo);
+
+    const worker = await window.Tesseract.createWorker('eng', 1, {
+      workerPath: '../vendor/tesseract/worker.min.js',
+      corePath: '../vendor/tesseract/core',
+      langPath: '../vendor/tesseract/lang',
+      gzip: true
+    });
+    await worker.setParameters({ tessedit_char_whitelist: '0123456789./-:ABCDEFGHIJKLMNOPQRSTUVWXYZ ' });
+
+    let rawOk = 0;
+    let adaptOk = 0;
+    const latencies = [];
+    const csvRows = ['trial_id,regime,expected,raw_text,adaptive_text,raw_match,adaptive_match,adaptive_conf,latency_ms'];
+
+    for (let i = 0; i < CASES.length; i++) {
+      const item = CASES[i];
+      document.getElementById('status').textContent = `Running Tesseract.js v5 trial ${i + 1} / ${CASES.length} (${item.regime})...`;
+
+      const rawCanvas = renderPackagingCanvas(item);
+      const rawRes = await worker.recognize(rawCanvas);
+      const rawParsed = normalizeParsed(OcrScanner.parseDateString(rawRes.data.text));
+      const isRawMatch = rawParsed === item.expected;
+      if (isRawMatch) rawOk++;
+
+      // Apply NutriRescue's exact Integral Adaptive Thresholding
+      const adaptCanvas = document.createElement('canvas');
+      adaptCanvas.width = rawCanvas.width;
+      adaptCanvas.height = rawCanvas.height;
+      const aCtx = adaptCanvas.getContext('2d', { willReadFrequently: true });
+      aCtx.drawImage(rawCanvas, 0, 0);
+
+      const t0 = performance.now();
+      const imgData = aCtx.getImageData(0, 0, adaptCanvas.width, adaptCanvas.height);
+      scanner.applyBinarizationToImageData(imgData, adaptCanvas.width, adaptCanvas.height, true);
+      aCtx.putImageData(imgData, 0, 0);
+      const adaptRes = await worker.recognize(adaptCanvas);
+      const latMs = Math.round(performance.now() - t0);
+      latencies.push(latMs);
+
+      const adaptParsed = normalizeParsed(OcrScanner.parseDateString(adaptRes.data.text));
+      const isAdaptMatch = adaptParsed === item.expected;
+      if (isAdaptMatch) adaptOk++;
+
+      csvRows.push(`${i + 1},"${item.regime}","${item.expected}","${(rawRes.data.text || '').replace(/\s+/g, ' ').trim()}","${(adaptRes.data.text || '').replace(/\s+/g, ' ').trim()}",${isRawMatch},${isAdaptMatch},${Math.round(adaptRes.data.confidence)},${latMs}`);
+    }
+
+    await worker.terminate();
+
+    const rawAcc = parseFloat(((rawOk / CASES.length) * 100).toFixed(1));
+    const adaptAcc = parseFloat(((adaptOk / CASES.length) * 100).toFixed(1));
+    const meanLat = Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length);
+
+    const summary = {
+      benchmark_title: 'NutriRescue Actual Offline Tesseract.js v5 Packaging OCR Validation (N=25)',
+      evaluated_at: new Date().toISOString(),
+      ocr_engine: 'Offline Tesseract.js v5 (WASM) + OcrScanner.applyBinarizationToImageData()',
+      sample_size: CASES.length,
+      raw_accuracy_pct: rawAcc,
+      adaptive_accuracy_pct: adaptAcc,
+      adaptive_gain_pp: parseFloat((adaptAcc - rawAcc).toFixed(1)),
+      mean_latency_ms: meanLat,
+      raw_correct: rawOk,
+      adaptive_correct: adaptOk
+    };
+
+    document.getElementById('status').textContent = 'COMPLETE';
+    document.getElementById('ocr-summary-out').textContent = JSON.stringify(summary, null, 2);
+    document.getElementById('ocr-csv-out').textContent = csvRows.join('\n');
+  </script>
+</body>
+</html>

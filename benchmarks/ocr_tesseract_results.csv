@@ -1,0 +1,26 @@
+trial_id,regime,expected,raw_text,adaptive_text,raw_match,adaptive_match,adaptive_conf,latency_ms
+1,"CurvedMilkPouch","04.12.2026","","EXP: 04.12.2026",false,true,95,913
+2,"CurvedMilkPouch","15.12.2026","","EXP: 15.12.2026",false,true,95,414
+3,"CurvedMilkPouch","27.11.2026","","BB: 27.11.2026",false,true,95,538
+4,"CurvedMilkPouch","19.12.2026","","EXP: 19.12.2026",false,true,95,581
+5,"CurvedMilkPouch","09.12.2026","","DATA: 09.12.2026",false,true,96,176
+6,"KraftBreadBag","03.12.2026","EXP: 03.12.2026","",true,false,0,78
+7,"KraftBreadBag","08.12.2026","BB: 08.12.2026","BB: 08.12.2026",true,true,37,379
+8,"KraftBreadBag","11.12.2026","","",false,false,0,151
+9,"KraftBreadBag","14.12.2026","1","",false,false,0,49
+10,"KraftBreadBag","21.12.2026","EXP: 21.12.2026","",true,false,0,61
+11,"FadedDotMatrix","04.12.2026","EXP: 04.12.2026","EXP: 04.12.2026",true,true,95,286
+12,"FadedDotMatrix","12.12.2026","BB: 12.12.2026 -","BB: 12.12.2026",true,true,95,232
+13,"FadedDotMatrix","18.12.2026","EXP: 18.12.2026 F","EXP: 18.12.2026",true,true,95,271
+14,"FadedDotMatrix","22.12.2026","BEST: 22.12.2026","BEST: 22.12.2026",true,true,95,324
+15,"FadedDotMatrix","29.12.2026","EXP: 29.12.2026","EXP: 29.12.2026",true,true,95,329
+16,"SpecularGlare","05.12.2026","EXP: 05.12.2026","EXP: 05.12.2026",true,true,94,222
+17,"SpecularGlare","16.12.2026","BB: 16.12.2026","BB: 16.12.2026",true,true,95,124
+18,"SpecularGlare","24.12.2026","EXP: 24.12.2026","EXP: 24.12.2026",true,true,94,228
+19,"SpecularGlare","28.12.2026","DATA: 28.12.2026","DATA: 28.12.2026",true,true,96,304
+20,"SpecularGlare","30.12.2026","EXP: 30.12.2026","EXP: 30.12.2026",true,true,95,362
+21,"MonthAbbrevStamp","15.DEC.2026","EXP: 15.DEC.2026","EXP: 15.DEC.2026",true,true,91,196
+22,"MonthAbbrevStamp","04.NOV.2026","BB: 04.NOV.2026","BB: 04.NOV.2026",true,true,90,787
+23,"MonthAbbrevStamp","19.JAN.2027","BEST: 19.JAN.2027","BEST: 19.JAN.2027",true,true,92,149
+24,"MonthAbbrevStamp","22.FEB.2027","EXP: 22.FEB.2027","EXP: 22.FEB.2027",true,true,90,291
+25,"MonthAbbrevStamp","10.MAR.2027","BB: 10.MAR.2027","BB: 10.MAR.2027",true,true,92,141

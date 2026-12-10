@@ -21,8 +21,9 @@ Când încărcați prin interfața web GitHub (*Add file → Upload files*), **N
    - `js/ocr-scanner.js` *(trebuie să includă `Tesseract` și `applyBinarizationToImageData`)*
    - `js/vrp-router.js` *(trebuie să includă `CHIȘINĂU_SHELTERS` și `optimizeMultiStopBatch`)*
 4. **Subfolder `ai-transparency/`:** `AI_MANIFESTO.md`, `DATASET_CARD.md`, `PROMPT_LOG.jsonl`
-5. **Subfolder `benchmarks/`:** `run_benchmarks.ps1`, `vrp_benchmark_results.csv`, `vrp_benchmark_summary.json`, `run_ocr_benchmarks.ps1`, `ocr_benchmark_results.csv`, `ocr_benchmark_summary.json` (și imaginile din `benchmarks/ocr_samples/`)
-6. **Subfolder `docs/`:** toate documentele MoldSEF + `POSTER_A0_PRINT.html`
+5. **Subfolder `vendor/tesseract/`:** `tesseract.min.js`, `worker.min.js`, `core/` (`tesseract-core-simd-lstm.wasm.js`, `tesseract-core-lstm.wasm.js`, etc.), `lang/` (`eng.traineddata.gz`) — asigură OCR **100% offline** fără Wi-Fi!
+6. **Subfolder `benchmarks/`:** `run_benchmarks.ps1`, `vrp_benchmark_results.csv`, `vrp_benchmark_summary.json`, `run_ocr_benchmarks.ps1`, `ocr_benchmark_results.csv`, `ocr_benchmark_summary.json`, `ocr_tesseract_runner.html`, `ocr_tesseract_results.csv`, `ocr_tesseract_summary.json` (plus `ocr_samples/` și `real_photos/`)
+7. **Subfolder `docs/`:** toate documentele MoldSEF + `POSTER_A0_PRINT.html`
 
 > **Alternativă Recomandată (Zero Greșeli):** Instalați gratuit **GitHub Desktop** ([desktop.github.com](https://desktop.github.com/)). Copiați folderul `nutrirescue` în repository-ul local, iar GitHub Desktop detectează și sincronizează automat **100% din toate subfolderele** cu un singur click pe **Commit** → **Push origin**!
 

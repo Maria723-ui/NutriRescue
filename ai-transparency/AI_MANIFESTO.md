@@ -43,12 +43,13 @@ Calculată între depozitul din Chișinău și cele 8–16 noduri ale rețelei p
 | **Algoritm 2: CC-GNN + 2-Opt** | **$41.52\text{ km}$** | **$2.72\text{ ms}$** | **$0$** | **$100.0\%$** | **$-50.01\%$ ($-13.66\%$ vs GNN)** |
 | **Algoritm 3: CC-Simulated Annealing** | $41.75\text{ km}$ | $12.19\text{ ms}$ | $0$ | $100.0\%$ | $-49.73\%$ |
 
-### Benchmark Validare Optică OCR ($N = 50$ Etichete, 5 Regimuri — `benchmarks/ocr_benchmark_summary.json`)
+### Benchmark Validare Optică OCR (`Tesseract.js v5` Offline $N = 25$ & `Windows.Media.Ocr` $N = 50$)
 | Pipeline Optic Evaluat | Acuratețe Exactă | Observație Critică pe Regimuri |
 | :--- | :---: | :--- |
-| **Imagine Brută (Raw)** | $98.0\%$ ($49/50$) | Sensibilă la zgomot granular pe carton |
-| **Binarizare Globală Otsu (1979)** | $78.0\%$ ($39/50$) | Eșuează ($0/10$) sub gradient puternic de reflexie |
-| **Prag Adaptiv Integral Local + OCR** | **$98.0\%$ ($49/50$)** | Recuperează $100\%$ imaginile cu reflexie; $1$ caz neclar blocat de filtrul Human-in-the-Loop |
+| **Tesseract.js v5 Offline — Imagine Brută (`N=25`)** | $72.0\%$ ($18/25$) | $0/5$ pe ambalaje curbate închise (*CurvedMilkPouch*) |
+| **Tesseract.js v5 Offline — Prag Adaptiv Auto-Polaritate (`N=25`)** | **$84.0\%$ ($21/25$, $+12.0\text{ p.p.}$)** | **$5/5$ ($100\%$) pe *CurvedMilkPouch* & abrevieri luni**; $4$ cazuri *Kraft* neclare blocate sigur la $<85\%$ |
+| **Windows.Media.Ocr — Binarizare Globală Otsu (`N=50`)** | $78.0\%$ ($39/50$) | Eșuează ($0/10$) sub gradient puternic de reflexie |
+| **Windows.Media.Ocr — Prag Adaptiv Integral (`N=50`)** | **$98.0\%$ ($49/50$)** | Recuperează $100\%$ imaginile cu reflexie |
 
 ---
 

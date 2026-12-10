@@ -240,13 +240,13 @@ class NutriRescueApp {
 
   runBatchOptimization() {
     const requiresCold = this.chkHaccpCold ? this.chkHaccpCold.checked : true;
-    const result = this.vrpRouter.optimizeMultiStopBatch(this.activeAlgo, requiresCold);
+    const result = this.vrpRouter.optimizeMultiStopBatch(this.activeAlgo, requiresCold, this.inventory);
     this.renderShelterCards(this.vrpRouter.shelters, null);
 
     if (this.batchRouteStats) {
       const seqNames = result.stops.map((s, idx) => `${idx + 1}.${s.name.split('(')[0].replace(/Cantina Socială |Centrul Social |Centrul Comunitar |Misiunea Socială |Banca de Alimente /g, '').trim()}`).join(' ➔ ');
       this.batchRouteStats.innerHTML = `
-        <div><strong>Algoritm:</strong> ${result.algorithm.toUpperCase()} • <strong>Distanță:</strong> ${result.totalDistanceKm} km <span style="color:#10B981;">(-${result.savedVsFifoPct}% vs FIFO ${result.fifoDistanceKm} km)</span> • <strong>Latență:</strong> ${result.runtimeMs} ms • <strong>Abateri HACCP:</strong> ${result.coldChainViolations}</div>
+        <div><strong>Algoritm:</strong> ${result.algorithm.toUpperCase()} • <strong>Lot Activ:</strong> ${result.batchDemandKg} kg &rarr; ${result.stops.length} opriri (${result.allocatedCapacityKg} kg cap.) • <strong>Distanță:</strong> ${result.totalDistanceKm} km <span style="color:#10B981;">(-${result.savedVsFifoPct}% vs FIFO ${result.fifoDistanceKm} km)</span> • <strong>Latență:</strong> ${result.runtimeMs} ms • <strong>Abateri HACCP:</strong> ${result.coldChainViolations}</div>
         <div style="font-size:0.72rem; color:var(--text-secondary); margin-top:3px;"><strong>Ordine Opriri:</strong> Depozit ➔ ${seqNames} ➔ Depozit</div>
       `;
     }

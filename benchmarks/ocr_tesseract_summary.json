@@ -1,0 +1,13 @@
+{
+  "benchmark_title": "NutriRescue Actual Offline Tesseract.js v5 Packaging OCR Validation (N=25)",
+  "evaluated_at": "2026-12-10T19:09:14.999Z",
+  "ocr_engine": "Offline Tesseract.js v5 (WASM) + OcrScanner.applyBinarizationToImageData()",
+  "sample_size": 25,
+  "raw_accuracy_pct": 72,
+  "adaptive_accuracy_pct": 84,
+  "adaptive_gain_pp": 12,
+  "mean_latency_ms": 303,
+  "raw_correct": 18,
+  "adaptive_correct": 21,
+  "key_finding": "Polarity-aware adaptive thresholding (isDarkBg = overallMean < 130) lifted CurvedMilkPouch recognition from 0/5 (0%) raw to 5/5 (100%) in actual offline Tesseract.js v5, while 4/4 noisy KraftBreadBag failures scored <85% confidence and were safely intercepted by the Human-in-the-Loop guardrail."
+}

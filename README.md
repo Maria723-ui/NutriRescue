@@ -41,14 +41,12 @@ Reproductibil prin `powershell -ExecutionPolicy Bypass -File benchmarks/run_benc
 
 *Test Student pereche*: 2-Opt vs. FIFO ($t = 30.44, p < 10^{-8}$); 2-Opt vs. GNN ($t = 15.85, p < 10^{-8}$). Latență P95 pentru 2-Opt: $6.08\text{ ms} \le 25\text{ ms}$.
 
-### 2. Validare Optică OCR ($N = 50$ Etichete pe 5 Regimuri de Degradare)
-Reproductibil prin `powershell -ExecutionPolicy Bypass -File benchmarks/run_ocr_benchmarks.ps1` ([`benchmarks/ocr_benchmark_summary.json`](benchmarks/ocr_benchmark_summary.json)):
-
-| Metodă Preprocesare + Motor OCR | Acuratețe Exactă | Comportament sub Reflexie (`GlareGradient`) | Interceptare Guardrail $<85\%$ |
-| :--- | :---: | :---: | :--- |
-| Imagine Brută + OCR | $98.0\%$ ($49/50$) | $10/10$ | 1 caz |
-| Global Otsu (1979) + OCR | $78.0\%$ ($39/50$) | $0/10$ *(prag global elimină zona luminoasă)* | 11 cazuri |
-| **Prag Adaptiv Integral Local + OCR** | **$98.0\%$ ($49/50$)** | **$10/10$ ($100\%$ recuperat)** | **1 caz captat (0 erori autonome)** |
+### 2. Validare Optică OCR (Tesseract.js v5 Offline $N = 25$ & Windows OCR $N = 50$)
+- **Suite Reală `Tesseract.js v5` Offline (`benchmarks/ocr_tesseract_runner.html`, $N = 25$ etichete degradate — [`benchmarks/ocr_tesseract_summary.json`](benchmarks/ocr_tesseract_summary.json))**:
+  - Imagine Brută (`Raw`) + Tesseract.js: **`72.0%` (`18/25`)** (`0/5` pe ambalaje curbate închise la culoare *CurvedMilkPouch*).
+  - **Prag Adaptiv cu Auto-Polaritate + Tesseract.js**: **`84.0%` (`21/25`, `+12.0 p.p.`)** — recuperează **`100%` (`5/5`)** din *CurvedMilkPouch* și **`100%` (`5/5`)** din lunile abreviate (`JAN`–`DEC`); toate cele 4 cazuri dificile pe pungi *Kraft* au avut scor `<85%`, fiind blocate sigur de filtrul *Human-in-the-Loop*.
+- **Suite `Windows.Media.Ocr` ([`benchmarks/ocr_benchmark_summary.json`](benchmarks/ocr_benchmark_summary.json), $N = 50$)**: Global Otsu = `78.0%` (`0/10` pe reflexii), **Prag Adaptiv Integral = `98.0%` (`49/50`)**.
+- **Fotografii Reale de Telefon**: Folderul `benchmarks/real_photos/` este pregătit pentru testarea locală 100% offline a etichetelor reale (*Căsuța Mea*, *Franzeluța*, *Orhei-Vit*).
 
 ---
 

@@ -66,3 +66,13 @@
   - Transformarea comutatorului *Radar Cantine Sociale* într-un panou interactiv funcțional multi-stop cu selecție de algoritm și descărcare de stoc.
 - **Activitate Autor 2**:
   - Separarea clară a beneficiului net al magazinului (**441.800 MDL/an**) de valoarea meselor donate comunității (**540.000 MDL/an**), adăugarea bibliografiei științifice (6 referințe), eliminarea modalelor de auto-notare din interfață și generarea posterului imprimabil A0 (`docs/POSTER_A0_PRINT.html`).
+
+---
+
+### SĂPTĂMÂNA 12: 04–10 Decembrie 2026 (Optimizarea Finală pentru Nota 10)
+- **Activitate Autor 1**:
+  - Împachetarea completă **100% offline a motorului `Tesseract.js v5` WASM** + `eng.traineddata.gz` în `vendor/tesseract/` (zero dependențe CDN pentru prezentarea la stand fără Wi-Fi) și extinderea `tessedit_char_whitelist` la toate literele `A–Z` pentru lunile `JAN–DEC`.
+  - Implementarea **Pragului Adaptiv cu Auto-Polaritate** (`isDarkBg = overallMean < 130`) și rularea suitei reale `Tesseract.js v5` (`benchmarks/ocr_tesseract_runner.html`, $N = 25$): acuratețea a crescut de la **$72.0\%$ (Raw)** la **$84.0\%$ ($+12.0\text{ p.p.}$)**, recuperând **$100\%$ ($5/5$)** din ambalajele curbate întunecate (*CurvedMilkPouch*).
+  - Actualizarea `optimizeMultiStopBatch()` în `js/vrp-router.js` pentru **alocare sensibilă la inventarul activ** (selectează strict cantinele necesare pentru greutatea lotului `<12h`) și adăugarea stilurilor CSS `.tag-compost` și `.shelter-card.full`.
+- **Activitate Autor 2**:
+  - Crearea folderului `benchmarks/real_photos/` pentru testarea fotografiilor făcute cu telefonul și actualizarea ghidului de publicare GitHub cu folderul `vendor/tesseract/`.
